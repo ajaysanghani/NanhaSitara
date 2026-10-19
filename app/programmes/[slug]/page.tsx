@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { audiences } from "@/lib/audiences";
+import { getInvolvedHref } from "@/lib/enquiry";
 import { getProgramme, programmes } from "@/lib/programmes";
 import { getStage } from "@/lib/stages";
 
@@ -79,6 +80,20 @@ export default async function ProgrammePage({ params }: Props) {
               </li>
             ))}
         </ul>
+        <div className="cta-inline">
+          <div>
+            <p className="cta-inline-title">Bring {p.title} to your community</p>
+            <p className="cta-inline-text">
+              Tell us who you are and where you work. We&apos;ll help you plan the first steps.
+            </p>
+          </div>
+          <Link
+            href={getInvolvedHref({ programme: p.slug, from: `/programmes/${p.slug}` })}
+            className="btn btn-primary"
+          >
+            Get involved <Icon name="arrowRight" size={18} />
+          </Link>
+        </div>
       </section>
 
       <section className="section">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import { audiences } from "@/lib/audiences";
+import { getInvolvedHref } from "@/lib/enquiry";
 import { programmes } from "@/lib/programmes";
 import "./globals.css";
 
@@ -31,8 +32,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="site-nav" aria-label="Main">
               <Link href="/programmes">Programmes</Link>
-              <Link href="/#roles">Roles</Link>
-              <Link href="/#ages">Ages</Link>
+              <Link href="/#roles" className="nav-secondary">
+                Roles
+              </Link>
+              <Link href="/#ages" className="nav-secondary">
+                Ages
+              </Link>
+              <Link href="/get-involved" className="nav-cta">
+                Get involved
+              </Link>
             </nav>
           </div>
         </header>
@@ -65,6 +73,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <Link href={`/for/${a.id}`}>{a.role}</Link>
                   </li>
                 ))}
+              </ul>
+            </nav>
+            <nav aria-label="Get involved">
+              <p className="footer-heading">Get involved</p>
+              <ul>
+                <li>
+                  <Link href={getInvolvedHref({ type: "volunteer" })}>Volunteer</Link>
+                </li>
+                <li>
+                  <Link href={getInvolvedHref({ type: "donors" })}>Partner with us</Link>
+                </li>
+                <li>
+                  <Link href={getInvolvedHref({ type: "contact" })}>Contact us</Link>
+                </li>
               </ul>
             </nav>
           </div>

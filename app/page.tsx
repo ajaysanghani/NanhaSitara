@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Constellation } from "@/components/Constellation";
 import { Icon, type IconName } from "@/components/Icon";
 import { audiences } from "@/lib/audiences";
+import { getInvolvedHref } from "@/lib/enquiry";
 import { programmes } from "@/lib/programmes";
 import { stages } from "@/lib/stages";
 
@@ -134,9 +135,14 @@ export default function HomePage() {
           Share Nanha Sitara with a parent, your panchayat, your school, your residents&apos;
           association, a funder or your district office. Small steps from many adults add up to a big difference for one child.
         </p>
-        <a href="#programmes" className="btn btn-light">
-          Start with a programme <Icon name="arrowRight" size={18} />
-        </a>
+        <div className="cta-actions">
+          <Link href={getInvolvedHref({ from: "/" })} className="btn btn-light">
+            Get involved <Icon name="arrowRight" size={18} />
+          </Link>
+          <Link href={getInvolvedHref({ type: "volunteer", from: "/" })} className="btn btn-outline-light">
+            Volunteer with us
+          </Link>
+        </div>
       </section>
     </>
   );

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { audiences, getAudience } from "@/lib/audiences";
+import { getEnquiryForm, getInvolvedHref } from "@/lib/enquiry";
 import { programmesForAudience } from "@/lib/programmes";
 import { getStage } from "@/lib/stages";
 
@@ -21,6 +22,7 @@ export default async function RolePage({ params }: Props) {
   const { role } = await params;
   const a = getAudience(role);
   if (!a) notFound();
+  const form = getEnquiryForm(a.id);
 
   return (
     <article>
@@ -47,6 +49,18 @@ export default async function RolePage({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      {form ? (
+        <div className="cta-inline">
+          <div>
+            <p className="cta-inline-title">{form.cta}</p>
+            <p className="cta-inline-text">{form.intro}</p>
+          </div>
+          <Link href={getInvolvedHref({ type: a.id, from: `/for/${a.id}` })} className="btn btn-primary">
+            Get started <Icon name="arrowRight" size={18} />
+          </Link>
+        </div>
+      ) : null}
 
       <section className="section">
         <h2>Programmes for you</h2>
