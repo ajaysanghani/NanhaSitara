@@ -11,7 +11,7 @@ const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: 
 export const metadata: Metadata = {
   title: { default: "Nanha Sitara · Child development from pre-birth to 18", template: "%s · Nanha Sitara" },
   description:
-    "A practical guide to child development for parents, village leaders, school leaders and city locality leaders.",
+    "A practical guide to child development for parents, village, school and city locality leaders, donors and government leaders.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

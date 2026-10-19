@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/Icon";
 
-export type AudienceId = "parents" | "villages" | "schools" | "localities";
+export type AudienceId = "parents" | "villages" | "schools" | "localities" | "donors" | "government";
 
 export type Audience = {
   id: AudienceId;
@@ -71,6 +71,36 @@ export const audiences: Audience[] = [
       "Invite children and teens to share ideas at ward and society meetings.",
     ],
     focusStages: ["0-3", "3-6", "6-9", "9-12", "12-15", "15-18"],
+  },
+  {
+    id: "donors",
+    icon: "handCoins",
+    role: "Donors & CSR partners",
+    goal: "Funding that reaches every child",
+    analogy: "Funding a childhood is like watering a tree at its roots: the earlier and steadier it comes, the stronger the tree grows.",
+    actions: [
+      "Fund the early years first: pregnancy and ages 0–6 give the highest return of any stage.",
+      "Back proven, community-led programmes and fund them for several years, not one season.",
+      "Pay for the unglamorous essentials: Anganwadi kits, toilets, reading material, trained workers.",
+      "Ask for simple outcome data, such as anaemia rates or Grade 3 reading levels, and share it openly.",
+      "Work with panchayats, schools and the government system, not around them.",
+    ],
+    focusStages: ["pre-birth", "0-3", "3-6", "6-9", "9-12", "12-15", "15-18"],
+  },
+  {
+    id: "government",
+    icon: "landmark",
+    role: "Government leaders",
+    goal: "A Child Friendly District",
+    analogy: "Government is the irrigation canal: it carries help to every field, but only if each channel is kept open.",
+    actions: [
+      "Make sure every child is covered by ICDS, school meals and full immunisation, with no gaps.",
+      "Review simple district dashboards every month: births registered, anaemia, stunting, enrolment, dropouts.",
+      "Fill vacancies for Anganwadi workers, ASHAs, ANMs and teachers, and train them well.",
+      "Enforce laws against child marriage and child labour, and keep Childline 1098 well staffed.",
+      "Put children in the budget: track spending on children across departments each year.",
+    ],
+    focusStages: ["pre-birth", "0-3", "3-6", "6-9", "9-12", "12-15", "15-18"],
   },
 ];
 

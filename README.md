@@ -17,7 +17,7 @@ Open http://localhost:3000.
 
 - `lib/stages.ts` — the seven age stages.
 - `lib/programmes.ts` — programmes (Nutrition for Mothers, Garbha Sanskar, Mobile Mukt Childhood, Foundational Learning, Conscious Parenting).
-- `lib/audiences.ts` — roles: parents, village, school and city locality leaders.
+- `lib/audiences.ts` — roles: parents, village, school and city locality leaders, donors and government leaders.
 - `app/page.tsx` — home page; `components/Constellation.tsx` is the animated hero.
 - `app/[stage]`, `app/programmes/[slug]`, `app/for/[role]` — detail pages, generated at build time.
 

@@ -22,7 +22,8 @@ export default function HomePage() {
           <p className="lead hero-in">
             A child grows like a tree: the roots come from home, and the soil is the village,
             school and street around them. Nanha Sitara gives parents and community leaders a
-            shared, practical guide for every stage.
+            shared, practical guide for every stage, with clear roles for the donors and
+            government leaders who make it possible at scale.
           </p>
           <div className="hero-actions hero-in">
             <a href="#programmes" className="btn btn-primary">
@@ -60,7 +61,7 @@ export default function HomePage() {
           <h2>Focused programmes for the moments that matter</h2>
           <p className="lead">
             Each programme brings together what parents can do at home and what villages,
-            schools and localities can do around them.
+            schools, localities, donors and government can do around them.
           </p>
         </div>
         <ul className="card-grid">
@@ -130,8 +131,8 @@ export default function HomePage() {
       <section className="cta reveal">
         <h2>Raising a child takes a village</h2>
         <p>
-          Share Nanha Sitara with a parent, your panchayat, your school or your residents&apos;
-          association. Small steps from many adults add up to a big difference for one child.
+          Share Nanha Sitara with a parent, your panchayat, your school, your residents&apos;
+          association, a funder or your district office. Small steps from many adults add up to a big difference for one child.
         </p>
         <a href="#programmes" className="btn btn-light">
           Start with a programme <Icon name="arrowRight" size={18} />

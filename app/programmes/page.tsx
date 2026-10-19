@@ -16,8 +16,8 @@ export default function ProgrammesPage() {
         <p className="eyebrow">Programmes</p>
         <h1>Focused programmes for the moments that matter</h1>
         <p className="lead">
-          Practical steps for parents, village leaders, school leaders and city locality
-          leaders.
+          Practical steps for parents, village, school and locality leaders, donors and
+          government leaders.
         </p>
       </header>
       <ul className="card-grid">
