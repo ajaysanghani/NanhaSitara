@@ -33,7 +33,7 @@ export default async function ProgrammePage({ params }: Props) {
           <Icon name={p.icon} size={30} />
         </span>
         <div>
-          <p className="eyebrow">{p.ageLabel}</p>
+          <p className="kicker">{p.ageLabel}</p>
           <h1>{p.title}</h1>
           <p className="lead">{p.tagline}</p>
         </div>
@@ -61,20 +61,20 @@ export default async function ProgrammePage({ params }: Props) {
         </section>
       </div>
 
-      <section className="section">
+      <section className="inner-section">
         <h2>How each role can help</h2>
-        <ul className="card-grid card-grid-2">
+        <ul className="role-list role-list-single">
           {audiences
             .filter((a) => p.roles[a.id])
             .map((a) => (
               <li key={a.id}>
-                <Link href={`/for/${a.id}`} className="card card-link card-row">
-                  <span className="icon-badge">
-                    <Icon name={a.icon} size={20} />
+                <Link href={`/for/${a.id}`} className="role-row">
+                  <span className="role-icon">
+                    <Icon name={a.icon} size={22} />
                   </span>
                   <span>
-                    <span className="card-title">{a.role}</span>
-                    <span className="card-text">{p.roles[a.id]}</span>
+                    <span className="role-name">{a.role}</span>
+                    <span className="role-goal role-goal-sm">{p.roles[a.id]}</span>
                   </span>
                 </Link>
               </li>
@@ -91,12 +91,12 @@ export default async function ProgrammePage({ params }: Props) {
             href={getInvolvedHref({ programme: p.slug, from: `/programmes/${p.slug}` })}
             className="btn btn-primary"
           >
-            Get involved <Icon name="arrowRight" size={18} />
+            Get involved
           </Link>
         </div>
       </section>
 
-      <section className="section">
+      <section className="inner-section">
         <h2>Related ages</h2>
         <ul className="chip-row">
           {p.stages.map((s) => {
@@ -104,7 +104,7 @@ export default async function ProgrammePage({ params }: Props) {
             return stage ? (
               <li key={s}>
                 <Link href={`/${s}`} className="chip">
-                  {stage.title} · {stage.ages}
+                  {stage.title} <span className="chip-sub">{stage.ages}</span>
                 </Link>
               </li>
             ) : null;

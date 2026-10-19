@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { role } = await params;
   const a = getAudience(role);
-  return a ? { title: `${a.goal} · For ${a.role.toLowerCase()}`, description: a.analogy } : {};
+  return a ? { title: a.goal, description: a.analogy } : {};
 }
 
 export default async function RolePage({ params }: Props) {
@@ -34,7 +34,7 @@ export default async function RolePage({ params }: Props) {
           <Icon name={a.icon} size={30} />
         </span>
         <div>
-          <p className="eyebrow">For {a.role.toLowerCase()}</p>
+          <p className="kicker">For {a.role.toLowerCase()}</p>
           <h1>{a.goal}</h1>
         </div>
       </header>
@@ -53,33 +53,35 @@ export default async function RolePage({ params }: Props) {
       {form ? (
         <div className="cta-inline">
           <div>
-            <p className="cta-inline-title">{form.cta}</p>
+            <p className="cta-inline-title">Take the first step</p>
             <p className="cta-inline-text">{form.intro}</p>
           </div>
           <Link href={getInvolvedHref({ type: a.id, from: `/for/${a.id}` })} className="btn btn-primary">
-            Get started <Icon name="arrowRight" size={18} />
+            {form.cta}
           </Link>
         </div>
       ) : null}
 
-      <section className="section">
+      <section className="inner-section">
         <h2>Programmes for you</h2>
-        <ul className="card-grid">
+        <ul className="role-list role-list-single">
           {programmesForAudience(a.id).map((p) => (
             <li key={p.slug}>
-              <Link href={`/programmes/${p.slug}`} className="card card-link">
-                <span className="icon-badge">
-                  <Icon name={p.icon} size={20} />
+              <Link href={`/programmes/${p.slug}`} className="role-row">
+                <span className="role-icon role-icon-genda">
+                  <Icon name={p.icon} size={22} />
                 </span>
-                <span className="card-title">{p.title}</span>
-                <span className="card-text">{p.roles[a.id]}</span>
+                <span>
+                  <span className="role-goal">{p.title}</span>
+                  <span className="role-text">{p.roles[a.id]}</span>
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="section">
+      <section className="inner-section">
         <h2>Ages to focus on</h2>
         <ul className="chip-row">
           {a.focusStages.map((s) => {
@@ -87,7 +89,7 @@ export default async function RolePage({ params }: Props) {
             return stage ? (
               <li key={s}>
                 <Link href={`/${s}`} className="chip">
-                  {stage.title} · {stage.ages}
+                  {stage.title} <span className="chip-sub">{stage.ages}</span>
                 </Link>
               </li>
             ) : null;

@@ -23,7 +23,6 @@ export default async function GetInvolvedPage({ searchParams }: Props) {
   return (
     <article>
       <header className="page-head">
-        <p className="eyebrow">Get involved</p>
         <h1>Help every child shine</h1>
         <p className="lead">
           Tell us who you are and what you&apos;d like to do. We&apos;ll get back to you within a few

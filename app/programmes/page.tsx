@@ -12,27 +12,23 @@ export const metadata: Metadata = {
 export default function ProgrammesPage() {
   return (
     <>
-      <header className="page-head">
-        <p className="eyebrow">Programmes</p>
-        <h1>Focused programmes for the moments that matter</h1>
+      <header className="page-head page-head-wide">
+        <h1>Programmes for the moments that matter</h1>
         <p className="lead">
           Practical steps for parents, village, school and locality leaders, donors and
           government leaders.
         </p>
       </header>
-      <ul className="card-grid">
+      <ul className="tiles">
         {programmes.map((p) => (
           <li key={p.slug}>
-            <Link href={`/programmes/${p.slug}`} className="card card-link">
-              <span className="icon-badge icon-badge-lg">
+            <Link href={`/programmes/${p.slug}`} className="tile">
+              <span className="tile-icon">
                 <Icon name={p.icon} size={24} />
               </span>
-              <span className="card-meta">{p.ageLabel}</span>
-              <span className="card-title">{p.title}</span>
-              <span className="card-text">{p.summary}</span>
-              <span className="card-more">
-                Learn more <Icon name="arrowRight" size={16} />
-              </span>
+              <span className="tile-title">{p.title}</span>
+              <span className="tile-text">{p.summary}</span>
+              <span className="tile-meta">{p.ageLabel}</span>
             </Link>
           </li>
         ))}

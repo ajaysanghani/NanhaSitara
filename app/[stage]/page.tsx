@@ -32,8 +32,8 @@ export default async function StagePage({ params }: Props) {
         <Icon name="arrowLeft" size={16} /> All stages
       </Link>
       <header className="page-head">
-        <p className="eyebrow">
-          Stage {index + 1} of {stages.length} · {stage.ages}
+        <p className="kicker">
+          Stage {index + 1} of {stages.length}, {stage.ages}
         </p>
         <h1>{stage.title}</h1>
       </header>
@@ -60,7 +60,7 @@ export default async function StagePage({ params }: Props) {
       </div>
 
       {related.length > 0 ? (
-        <section className="section">
+        <section className="inner-section">
           <h2>Related programmes</h2>
           <ul className="chip-row">
             {related.map((p) => (
