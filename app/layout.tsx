@@ -15,6 +15,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="brand">
             ⭐ Nanha Sitara
           </Link>
+          <nav className="site-nav" aria-label="Main">
+            <Link href="/#roles">Roles</Link>
+            <Link href="/#ages">Ages</Link>
+          </nav>
         </header>
         <main className="container">{children}</main>
         <footer className="site-footer">

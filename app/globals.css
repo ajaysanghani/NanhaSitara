@@ -37,9 +37,265 @@ a {
   align-items: center;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .site-header {
-  padding: 16px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.site-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hero {
+  padding: 24px 0 8px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+}
+
+.hero-lead,
+.section-lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.btn {
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-secondary {
+  border: 2px solid var(--accent);
+}
+
+.promise-row,
+.chip-row,
+.role-tabs,
+.journey,
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.promise-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.section {
+  padding-top: 32px;
+}
+
+.role-tabs {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .role-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.role-tab {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.role-tab:hover,
+.role-tab:focus-visible {
+  border-color: var(--accent);
+}
+
+.role-icon,
+.audience-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.role-name,
+.role-goal {
+  display: block;
+}
+
+.role-name {
+  font-weight: 600;
+}
+
+.role-goal {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.audience {
+  margin-top: 16px;
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.audience-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.audience-head h2 {
+  margin: 0;
+}
+
+.audience h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 28px;
+  margin: 8px 0;
+}
+
+.checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.journey {
+  display: grid;
+  gap: 12px;
+}
+
+.journey-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.journey-step:hover,
+.journey-step:focus-visible {
+  border-color: var(--accent);
+}
+
+.journey-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.journey-step .stage-ages,
+.journey-step .stage-title,
+.journey-analogy {
+  display: block;
+}
+
+.journey-analogy {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.cta {
+  text-align: center;
+  margin-top: 32px;
+  padding: 32px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.cta p {
+  color: var(--muted);
 }
 
 .brand {
@@ -57,38 +313,6 @@ a {
 
 .hero p {
   color: var(--muted);
-}
-
-.stage-grid {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 560px) {
-  .stage-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.stage-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  min-height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
-  text-decoration: none;
-  color: var(--fg);
-}
-
-.stage-card:hover,
-.stage-card:focus-visible {
-  border-color: var(--accent);
 }
 
 .stage-ages {
