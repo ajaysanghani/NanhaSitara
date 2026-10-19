@@ -15,8 +15,10 @@ Open http://localhost:3000.
 
 ## Structure
 
-- `lib/stages.ts` — all stage content (edit here to change text).
-- `app/page.tsx` — home page with stage cards.
-- `app/[stage]/page.tsx` — one page per stage, generated at build time.
+- `lib/stages.ts` — the seven age stages.
+- `lib/programmes.ts` — programmes (Nutrition for Mothers, Garbha Sanskar, Mobile Mukt Childhood, Foundational Learning, Conscious Parenting).
+- `lib/audiences.ts` — roles: parents, village, school and city locality leaders.
+- `app/page.tsx` — home page; `components/Constellation.tsx` is the animated hero.
+- `app/[stage]`, `app/programmes/[slug]`, `app/for/[role]` — detail pages, generated at build time.
 
 This guide is general information, not medical advice.

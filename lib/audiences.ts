@@ -1,6 +1,10 @@
+import type { IconName } from "@/components/Icon";
+
+export type AudienceId = "parents" | "villages" | "schools" | "localities";
+
 export type Audience = {
-  id: string;
-  icon: string;
+  id: AudienceId;
+  icon: IconName;
   role: string;
   goal: string;
   analogy: string;
@@ -11,7 +15,7 @@ export type Audience = {
 export const audiences: Audience[] = [
   {
     id: "parents",
-    icon: "👪",
+    icon: "users",
     role: "Parents & carers",
     goal: "A happy, healthy child at home",
     analogy: "You are the child's first school and first playground, open every day.",
@@ -25,7 +29,7 @@ export const audiences: Audience[] = [
   },
   {
     id: "villages",
-    icon: "🌾",
+    icon: "wheat",
     role: "Village leaders",
     goal: "A Child Friendly Village",
     analogy: "A village is like a big family courtyard: every adult keeps an eye on every child.",
@@ -40,7 +44,7 @@ export const audiences: Audience[] = [
   },
   {
     id: "schools",
-    icon: "🏫",
+    icon: "school",
     role: "School leaders",
     goal: "A Child Friendly School",
     analogy: "A good school is like a greenhouse: the right warmth and safety let every plant grow at its own pace.",
@@ -55,7 +59,7 @@ export const audiences: Audience[] = [
   },
   {
     id: "localities",
-    icon: "🏙️",
+    icon: "building",
     role: "City locality leaders",
     goal: "A Child Friendly Locality",
     analogy: "A neighbourhood should work like a safe playground with a few streets in it, not the other way round.",
@@ -69,3 +73,7 @@ export const audiences: Audience[] = [
     focusStages: ["0-3", "3-6", "6-9", "9-12", "12-15", "15-18"],
   },
 ];
+
+export function getAudience(id: string): Audience | undefined {
+  return audiences.find((a) => a.id === id);
+}
