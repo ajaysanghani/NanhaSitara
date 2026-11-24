@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
-import { submitEnquiry } from "@/app/get-involved/actions";
+import { submitEnquiry } from "@/app/(site)/get-involved/actions";
 import { Icon } from "@/components/Icon";
 import {
   enquiryForms,
