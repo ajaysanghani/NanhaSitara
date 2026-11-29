@@ -1,0 +1,23 @@
+# Opens a weekly PR when a new @sasarjan/web-core (shared SaSarjan footer and /ecosystem page)
+# is published on npm's `latest` tag. Review the Vercel preview before merging; never automerge.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Kolkata
+    allow:
+      - dependency-name: "@sasarjan/web-core"
+    # package.json pins an exact version ("0.2.1"); `increase` keeps it exact ("0.2.2").
+    versioning-strategy: increase
+    groups:
+      sasarjan-web-core:
+        patterns:
+          - "@sasarjan/*"
+    labels:
+      - sasarjan-web-core
+    commit-message:
+      prefix: deps
+    open-pull-requests-limit: 2

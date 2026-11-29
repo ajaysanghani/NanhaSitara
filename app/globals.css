@@ -28,6 +28,30 @@
   --measure: 68ch;
 }
 
+/*
+  @sasarjan/web-core (shared footer and /ecosystem) tokens, mapped to the brand tokens above.
+  They reference the site tokens, so they follow the dark scheme below without extra rules.
+*/
+:root {
+  --swc-text: var(--ink);
+  --swc-muted: var(--slate);
+  --swc-accent: var(--neel);
+  --swc-accent-text: var(--on-neel);
+  --swc-surface: var(--chalk);
+  --swc-card: var(--paper);
+  --swc-border: var(--mist);
+  --swc-tint: var(--tint);
+  --swc-focus: var(--focus);
+  --swc-footer-focus: var(--focus);
+  --swc-footer-bg: var(--paper);
+  --swc-badge-bg: var(--genda-soft);
+  --swc-badge-text: var(--genda-ink);
+  --swc-radius: var(--r-sm);
+  --swc-max-width: 1160px;
+  --swc-gutter: 20px;
+  --swc-scroll-margin: 88px; /* the 68px sticky header, plus breathing room */
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --chalk: #0d1230;
@@ -138,7 +162,6 @@ ol {
 }
 
 .header-inner,
-.footer-inner,
 .container {
   max-width: 1160px;
   margin: 0 auto;
@@ -1274,69 +1297,19 @@ a.tile:hover {
   color: var(--genda-ink);
 }
 
-/* Footer */
+/* Footer: a site-owned safety notice, then the shared SaSarjan footer (tokens above). */
 
-.site-footer {
+.safety-note {
   border-top: 1px solid var(--mist);
   background: var(--paper);
-  padding: 56px 0 28px;
 }
 
-.footer-inner {
-  display: grid;
-  gap: 32px;
-}
-
-@media (min-width: 760px) {
-  .footer-inner {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  }
-}
-
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.footer-brand svg {
-  width: 18px;
-  height: 18px;
-  fill: var(--genda);
-}
-
-.footer-text,
-.footer-note {
+.safety-note p {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px 20px;
   color: var(--slate);
   font-size: 0.97rem;
-}
-
-.footer-heading {
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
-.site-footer nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  color: var(--slate);
-  text-decoration: none;
-}
-
-.site-footer nav a:hover {
-  color: var(--neel);
-}
-
-.footer-note {
-  max-width: 1160px;
-  margin: 40px auto 0;
-  padding: 24px 20px 0;
-  border-top: 1px solid var(--mist);
 }
 
 /* Motion: one moment on load. The hero text rises and the constellation draws itself. */
