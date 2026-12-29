@@ -21,6 +21,7 @@ Open http://localhost:3000.
 - `app/(site)/` — every page except `/ecosystem`; `app/(site)/layout.tsx` adds the page's `<main>` and footer.
 - `app/(site)/page.tsx` — home page; `components/Constellation.tsx` is the animated hero.
 - `app/(site)/[stage]`, `app/(site)/programmes/[slug]`, `app/(site)/for/[role]` — detail pages, generated at build time.
+- `app/(site)/naturetrails` — the Nature Trails jungle tour page; its text is in `lib/naturetrails.ts`, its drawings and styles in `components/naturetrails/`.
 - `lib/enquiry.ts` — the Get involved forms: one per role plus Volunteer and Contact us, and the fields each asks for.
 - `app/(site)/get-involved` — the form page and the server action that validates and saves submissions.
 - `lib/notion.ts`, `lib/alert.ts` — writes each submission to Notion and emails an alert through Resend.

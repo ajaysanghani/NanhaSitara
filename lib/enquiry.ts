@@ -211,10 +211,16 @@ export function getEnquiryForm(type: string | undefined): EnquiryForm | undefine
   return enquiryForms.find((f) => f.type === type);
 }
 
-export function getInvolvedHref(opts: { type?: EnquiryType; programme?: string; from?: string } = {}): string {
+/** Pages outside the programmes list. The topic starts off the message, so it reaches Notion without a new select option. */
+export const enquiryTopics: Record<string, string> = {
+  "nature-trails": "I'd like to plan a Nature Trails jungle tour. Group size and preferred month: ",
+};
+
+export function getInvolvedHref(opts: { type?: EnquiryType; programme?: string; topic?: string; from?: string } = {}): string {
   const params = new URLSearchParams();
   if (opts.type) params.set("role", opts.type);
   if (opts.programme) params.set("programme", opts.programme);
+  if (opts.topic) params.set("topic", opts.topic);
   if (opts.from) params.set("from", opts.from);
   const query = params.toString();
   return query ? `/get-involved?${query}` : "/get-involved";

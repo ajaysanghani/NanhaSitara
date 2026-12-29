@@ -1,0 +1,585 @@
+/* Nature Trails: the site's type and marigold, with a forest green in place of indigo. */
+
+.page {
+  --leaf: #24693f;
+  --leaf-soft: #e4f1e6;
+  --plate: #f0ece0;
+  --focus: #24693f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .page {
+    --leaf: #8ad6a4;
+    --leaf-soft: #15332c;
+    --plate: #e6dfcd;
+    --focus: #f7b240;
+  }
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: linear-gradient(#0c2f2c 0%, #17493f 42%, #6d7f4c 68%, #e2a14c 88%);
+  color: #ffffff;
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+  padding: clamp(32px, 6vw, 64px) clamp(24px, 5vw, 64px) 0;
+}
+
+.hero h1 {
+  max-width: 13ch;
+  margin-bottom: 16px;
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  line-height: 1;
+}
+
+.place {
+  margin: 0 0 14px;
+  color: #ffd27a;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.heroLead {
+  max-width: 40ch;
+  margin: 0;
+  color: #dcebe2;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero :focus-visible {
+  outline-color: #ffd27a;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 300px;
+  overflow: visible; /* the sun's glow spills into the sky above */
+  margin-top: 8px;
+}
+
+@media (min-width: 860px) {
+  .scene {
+    height: auto;
+    margin-top: -130px;
+  }
+}
+
+.hillFar { fill: #4f7a55; }
+.treesFar { fill: #2f6149; }
+.treesMid { fill: #1d4a3b; }
+.ground { fill: #2f6a43; }
+.path { fill: none; stroke: #d9b27a; stroke-width: 15; stroke-linecap: round; opacity: 0.8; }
+.front { fill: #0c2b26; }
+.mist { fill: #ffe9c4; opacity: 0.2; }
+.wing { fill: none; stroke: #0c2f2c; stroke-width: 3; stroke-linecap: round; }
+.firefly { fill: #ffe27a; opacity: 0.8; }
+.legA,
+.legB { stroke: #172a33; stroke-width: 6; stroke-linecap: round; }
+
+.facts {
+  display: grid;
+  gap: 20px 40px;
+  margin: 36px 0 0;
+}
+
+.facts dt {
+  color: var(--slate);
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (min-width: 700px) {
+  .facts {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+
+/* Phone */
+
+.unplug {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .unplug {
+    grid-template-columns: 0.8fr 1fr;
+    gap: 72px;
+  }
+}
+
+.phone {
+  display: block;
+  width: min(100%, 340px);
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.phoneSoil { fill: var(--leaf-soft); }
+.phoneBody { fill: #232a45; stroke: #4a5488; stroke-width: 2; }
+.phoneScreen { fill: #0f1430; }
+.phoneSleep path { fill: none; stroke: #8b95c9; stroke-width: 3; stroke-linecap: round; }
+.zzz text { fill: #8b95c9; font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; }
+.vine { fill: none; stroke: #2f7d4f; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; }
+.vineLeaf { fill: #4a9e69; }
+
+.swaps {
+  margin-top: 28px;
+  border-bottom: 1px solid var(--mist);
+}
+
+.swaps li {
+  padding: 16px 0;
+  border-top: 1px solid var(--mist);
+}
+
+.swapFrom {
+  display: block;
+  width: fit-content;
+  color: var(--slate);
+  text-decoration: line-through;
+  text-decoration-color: var(--genda);
+  text-decoration-thickness: 2px;
+}
+
+.swapTo {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.aside {
+  margin: 20px 0 0;
+  color: var(--slate);
+}
+
+.page sup {
+  line-height: 0;
+}
+
+.page sup a {
+  padding: 4px;
+  color: var(--leaf);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The day, along a winding trail */
+
+.trail {
+  position: relative;
+  display: grid;
+  gap: 40px;
+}
+
+.trailLine {
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 0;
+  width: 80px;
+  height: calc(100% - 80px);
+}
+
+.trailLine path {
+  fill: none;
+  stroke: var(--genda);
+  stroke-width: 4;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.badge {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--chalk);
+  box-shadow: 0 0 0 6px var(--chalk);
+}
+
+.time {
+  margin: 0;
+  color: var(--leaf);
+  font-weight: 600;
+}
+
+.stop h3 {
+  margin-bottom: 4px;
+  font-size: 1.45rem;
+}
+
+.stop p:last-child {
+  margin: 0;
+  color: var(--slate);
+}
+
+@media (min-width: 860px) {
+  .trail {
+    gap: 12px;
+  }
+
+  .trailLine {
+    left: calc(50% - 90px);
+    width: 180px;
+  }
+
+  .stop {
+    grid-template-columns: 1fr 120px 1fr;
+    gap: 36px;
+  }
+
+  .badge {
+    grid-column: 2;
+    grid-row: 1;
+    width: 120px;
+    height: 120px;
+  }
+
+  .stopText {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .stop:nth-child(even) .stopText {
+    grid-column: 1;
+    text-align: right;
+  }
+
+  .stop:nth-child(even) .stopText p {
+    margin-left: auto;
+  }
+}
+
+/* Field notes */
+
+.notes {
+  display: grid;
+  gap: 40px 28px;
+}
+
+@media (min-width: 600px) {
+  .notes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .notes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.specimen {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--plate);
+}
+
+.notes h3 {
+  margin-bottom: 4px;
+  font-size: 1.45rem;
+}
+
+.notes p {
+  margin: 0;
+  color: var(--slate);
+}
+
+.notes .learn {
+  margin-top: 8px;
+  color: var(--leaf);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Why it works */
+
+.why {
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: var(--r-xl);
+  background: #0f3530;
+  color: #ffffff;
+}
+
+.why :focus-visible {
+  outline-color: #ffd27a;
+}
+
+.reasons li {
+  display: grid;
+  gap: 4px 48px;
+  padding: 28px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.figure {
+  margin: 0;
+  color: #ffd27a;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.reasons h3 {
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+.reasons p:last-child,
+.whyEnd {
+  margin: 0;
+  color: #cfe3d8;
+}
+
+.whyEnd {
+  max-width: none;
+  padding-top: 28px;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.why sup a {
+  color: #ffd27a;
+}
+
+@media (min-width: 820px) {
+  .reasons li {
+    grid-template-columns: 320px 1fr;
+    align-items: center;
+  }
+}
+
+/* Ways to go */
+
+.count {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.headCount {
+  display: block;
+  width: min(100%, 620px);
+}
+
+.headCore { fill: var(--leaf); }
+.headExtra { fill: var(--leaf); opacity: 0.32; }
+
+.count p {
+  margin: 0;
+  color: var(--slate);
+}
+
+.groups {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .groups {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.groups li {
+  display: flex;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px 28px 28px;
+  border-radius: var(--r-lg);
+  background: var(--leaf-soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.groupArt {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  transition: transform 0.3s ease;
+}
+
+.group:hover .groupArt {
+  transform: translateY(-4px);
+}
+
+.groupTitle {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.groupText {
+  margin: 4px 0 20px;
+  color: var(--slate);
+}
+
+.groupCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--leaf);
+  font-weight: 700;
+}
+
+.group:hover .groupCta {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Packing and references */
+
+.last {
+  display: grid;
+  gap: 48px 72px;
+}
+
+@media (min-width: 820px) {
+  .last {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+.last h2 {
+  font-size: 1.6rem;
+}
+
+.refs {
+  counter-reset: ref;
+  font-size: 0.97rem;
+}
+
+.refs li {
+  counter-increment: ref;
+  position: relative;
+  margin: 12px 0;
+  padding-left: 30px;
+  scroll-margin-top: 100px;
+}
+
+.refs li::before {
+  content: counter(ref) ".";
+  position: absolute;
+  left: 0;
+  color: var(--slate);
+}
+
+.refs a {
+  color: var(--leaf);
+}
+
+.refs span {
+  display: block;
+  color: var(--slate);
+}
+
+/* Motion. The family walks in once; after that only small things stir. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun { animation: sunrise 5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .family { animation: walkIn 7s linear both; }
+  .bob { animation: bob 0.5s ease-in-out 14 alternate; }
+  .legA,
+  .legB { transform-box: fill-box; }
+  .legA { transform-origin: 0 0; animation: legA 0.5s ease-in-out 14 alternate; }
+  .legB { transform-origin: 100% 0; animation: legB 0.5s ease-in-out 14 alternate; }
+  .flock { animation: drift 24s ease-in-out infinite alternate; }
+  .wing { transform-box: fill-box; transform-origin: center; animation: flap 0.7s ease-in-out infinite alternate; }
+  .mist { animation: drift 18s ease-in-out infinite alternate; }
+  .blade { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+  .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s 3s infinite; }
+  .firefly { animation: glow 4.5s ease-in-out infinite; }
+  .star { animation: glow 4.2s ease-in-out infinite; }
+  .zzz { animation: float 3.6s ease-in-out infinite alternate; }
+
+  /* Scroll-linked, CSS only. Browsers without support show the finished state. */
+  @supports (animation-timeline: view()) {
+    .vine {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+
+    .vineLeaf {
+      animation: unfurl linear both;
+      animation-timeline: view();
+      animation-range: cover calc(22% + var(--i) * 4%) cover calc(32% + var(--i) * 4%);
+    }
+
+    .trailLine {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 0%;
+    }
+
+    .stop .badge,
+    .specimen {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes sunrise { from { transform: translateY(110px); } }
+@keyframes walkIn { from { transform: translateX(-230px); } }
+@keyframes bob { to { transform: translateY(-2px); } }
+@keyframes legA { from { transform: rotate(0); } to { transform: rotate(24deg); } }
+@keyframes legB { from { transform: rotate(0); } to { transform: rotate(-24deg); } }
+@keyframes drift { to { transform: translateX(60px); } }
+@keyframes flap { to { transform: scaleY(0.35); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes glow { 50% { opacity: 0.25; } }
+@keyframes float { to { transform: translate(4px, -7px); } }
+@keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes unfurl { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: scale(0.9); } to { transform: scale(1); } }

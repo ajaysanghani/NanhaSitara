@@ -15,13 +15,14 @@ import {
 type Props = {
   initialType?: EnquiryType;
   initialProgramme?: string;
+  initialMessage?: string;
   from?: string;
   startedAt: number;
 };
 
 const idle: EnquiryState = { status: "idle" };
 
-export function EnquiryForm({ initialType, initialProgramme, from, startedAt }: Props) {
+export function EnquiryForm({ initialType, initialProgramme, initialMessage, from, startedAt }: Props) {
   const [type, setType] = useState<EnquiryType | undefined>(initialType);
   const [state, formAction, pending] = useActionState(submitEnquiry, idle);
   const formRef = useRef<HTMLFormElement>(null);
@@ -115,7 +116,7 @@ export function EnquiryForm({ initialType, initialProgramme, from, startedAt }: 
 
           <div className="form-grid" key={form.type}>
             {form.fields.map((spec) => (
-              <Field key={spec.name} spec={spec} error={errors[spec.name]} initialProgramme={initialProgramme} />
+              <Field key={spec.name} spec={spec} error={errors[spec.name]} initialProgramme={initialProgramme} initialMessage={initialMessage} />
             ))}
           </div>
 
@@ -198,7 +199,9 @@ function Input({ name, label, error, wide, required, type = "text", ...rest }: I
   );
 }
 
-function Field({ spec, error, initialProgramme }: { spec: FieldSpec; error?: string; initialProgramme?: string }) {
+type FieldProps = { spec: FieldSpec; error?: string; initialProgramme?: string; initialMessage?: string };
+
+function Field({ spec, error, initialProgramme, initialMessage }: FieldProps) {
   const def = fieldDefs[spec.name];
   const label = spec.label ?? def.label;
   const id = `f-${spec.name}`;
@@ -255,7 +258,15 @@ function Field({ spec, error, initialProgramme }: { spec: FieldSpec; error?: str
           ))}
         </select>
       ) : def.kind === "textarea" ? (
-        <textarea id={id} name={spec.name} rows={4} maxLength={2000} placeholder={spec.placeholder} {...aria} />
+        <textarea
+          id={id}
+          name={spec.name}
+          rows={4}
+          maxLength={2000}
+          placeholder={spec.placeholder}
+          defaultValue={spec.name === "message" ? initialMessage : undefined}
+          {...aria}
+        />
       ) : (
         <input
           id={id}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Icon } from "@/components/Icon";
-import { getEnquiryForm } from "@/lib/enquiry";
+import { enquiryTopics, getEnquiryForm } from "@/lib/enquiry";
 import { getProgramme } from "@/lib/programmes";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 type Param = string | string[] | undefined;
-type Props = { searchParams: Promise<{ role?: Param; programme?: Param; from?: Param }> };
+type Props = { searchParams: Promise<{ role?: Param; programme?: Param; topic?: Param; from?: Param }> };
 
 const first = (value: Param) => (Array.isArray(value) ? value[0] : value);
 
@@ -19,6 +19,9 @@ export default async function GetInvolvedPage({ searchParams }: Props) {
   const params = await searchParams;
   const form = getEnquiryForm(first(params.role));
   const programme = getProgramme(first(params.programme) ?? "");
+
+  const topic = first(params.topic) ?? "";
+  const message = Object.hasOwn(enquiryTopics, topic) ? enquiryTopics[topic] : undefined;
 
   return (
     <article>
@@ -33,6 +36,7 @@ export default async function GetInvolvedPage({ searchParams }: Props) {
       <EnquiryForm
         initialType={form?.type}
         initialProgramme={programme?.slug}
+        initialMessage={message}
         from={first(params.from) ?? "/get-involved"}
         startedAt={Date.now()}
       />
