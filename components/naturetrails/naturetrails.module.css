@@ -728,7 +728,7 @@
   font: inherit;
 }
 
-.form input[type="date"][aria-invalid="true"] {
+.page .form input[type][aria-invalid="true"] {
   border-color: var(--danger);
 }
 

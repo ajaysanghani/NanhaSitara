@@ -38,7 +38,8 @@ export function Hero({ photo, title, lead, tags }: { photo: string; title: strin
   const p = photos[photo];
   return (
     <section id="trails-hero" className={s.hero}>
-      <Image src={p.src} alt={p.alt} fill priority placeholder="blur" sizes="(min-width: 1200px) 1120px, 100vw" className={s.heroPhoto} />
+      {/* The photo fills a tall box on phones, so it is drawn far wider than the screen. */}
+      <Image src={p.src} alt={p.alt} fill priority placeholder="blur" sizes="1290px" className={s.heroPhoto} />
       <div className={s.heroText}>
         <h1>{title}</h1>
         <p className={s.heroLead}>{lead}</p>
@@ -238,7 +239,7 @@ export function Learning() {
   );
 }
 
-const galleryIds = ["hills-and-lake", "dwarf-kingfisher", "yeoor-path", "spot-swordtail", "winding-path", "nagla-block"];
+const galleryIds = ["hills-and-lake", "dwarf-kingfisher", "yeoor-path", "spot-swordtail", "dense-forest", "nagla-block"];
 
 export function Gallery() {
   return (
