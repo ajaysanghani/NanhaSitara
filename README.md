@@ -21,6 +21,7 @@ Open http://localhost:3000.
 - `app/(site)/` — every page except `/ecosystem`; `app/(site)/layout.tsx` adds the page's `<main>` and footer.
 - `app/(site)/page.tsx` — home page; `components/Constellation.tsx` is the animated hero.
 - `app/(site)/[stage]`, `app/(site)/programmes/[slug]`, `app/(site)/for/[role]` — detail pages, generated at build time.
+- `app/(site)/NatureTrail-Borivali-Thane`, `app/(site)/naturetrails/[pickup]` — the Nature Trails pages. See [Nature Trails](#nature-trails).
 - `lib/enquiry.ts` — the Get involved forms: one per role plus Volunteer and Contact us, and the fields each asks for.
 - `app/(site)/get-involved` — the form page and the server action that validates and saves submissions.
 - `lib/notion.ts`, `lib/alert.ts` — writes each submission to Notion and emails an alert through Resend.
@@ -49,5 +50,26 @@ Setup:
 Without `NOTION_TOKEN` the form shows an error instead of saving. Without the Resend settings the form still saves to Notion and skips the email.
 
 Links can preselect the form: `/get-involved?role=donors&programme=foundational-learning`. Roles are the ids in `lib/enquiry.ts`.
+
+## Nature Trails
+
+The main page is `/NatureTrail-Borivali-Thane`; each pickup location has `/naturetrails/<slug>`. Other spellings and `/naturetrails` redirect to these (`middleware.ts`).
+
+- `lib/naturetrails/config.ts` — **the file to edit.** Trail, pickup locations, variants, open walks, WhatsApp number and policies. A value of `null` is not settled yet, and the page says "Shared when we confirm" instead of guessing.
+- `lib/naturetrails/content.ts` — page text: audiences, FAQs and the text of each pickup location.
+- `lib/naturetrails/photos.ts` — photos with their credits. The licences (CC BY-SA) require the credits to stay on the page.
+- `components/naturetrails/` — sections, form and styles.
+- `app/api/nature-trails/enquiry` — checks a submission and saves it to Notion.
+
+To add a pickup location, add it to `pickups` and `variants` in `config.ts` and to `pickupCopy` in `content.ts`. Its page, card and form option appear by themselves.
+
+Enquiries go to the **NanhaSitara – Nature Trail Bookings** Notion database:
+
+1. Open the database, then ••• → Connections → add the integration that `NOTION_TOKEN` belongs to.
+2. Set `NOTION_NATURE_TRAILS_DATA_SOURCE_ID` in Vercel (the value is in `.env.example`) and redeploy.
+
+Until both are done, the form keeps what was typed and shows an error with a Try again button. The email alert uses the same Resend settings as the Get involved form.
+
+Set `NEXT_PUBLIC_GA_ID` to count visits, form starts, WhatsApp taps and enquiries in Google Analytics on these pages.
 
 This guide is general information, not medical advice.

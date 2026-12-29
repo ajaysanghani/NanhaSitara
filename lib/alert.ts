@@ -1,15 +1,10 @@
 import type { Enquiry } from "@/lib/enquiry";
 
+type Alert = { subject: string; rows: [string, string | undefined][]; replyTo?: string; notionUrl: string };
+
 /** Emails a short summary of a new enquiry through Resend. Skips quietly when not configured. */
 export async function sendEnquiryAlert(e: Enquiry, notionUrl: string): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ALERT_EMAIL_TO;
-  if (!apiKey || !to) {
-    console.warn("Enquiry alert skipped: RESEND_API_KEY or ALERT_EMAIL_TO is not set.");
-    return;
-  }
-
-  const rows: [string, string | undefined][] = [
+  const rows: Alert["rows"] = [
     ["Type", e.notionType],
     ["Name", e.name],
     ["Phone", e.phone],
@@ -30,6 +25,23 @@ export async function sendEnquiryAlert(e: Enquiry, notionUrl: string): Promise<v
     ["Message", e.message],
     ["Came from", e.source],
   ];
+  await sendAlertEmail({
+    subject: `New ${e.notionType.toLowerCase()} enquiry: ${e.name}`,
+    rows,
+    replyTo: e.email,
+    notionUrl,
+  });
+}
+
+/** Sends the labelled rows that have a value, with a link to the Notion page. */
+export async function sendAlertEmail({ subject, rows, replyTo, notionUrl }: Alert): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.ALERT_EMAIL_TO;
+  if (!apiKey || !to) {
+    console.warn("Enquiry alert skipped: RESEND_API_KEY or ALERT_EMAIL_TO is not set.");
+    return;
+  }
+
   const body = rows
     .filter(([, value]) => value)
     .map(([label, value]) => `${label}: ${value}`)
@@ -41,8 +53,8 @@ export async function sendEnquiryAlert(e: Enquiry, notionUrl: string): Promise<v
     body: JSON.stringify({
       from: process.env.ALERT_EMAIL_FROM || "Nanha Sitara <onboarding@resend.dev>",
       to: to.split(",").map((s) => s.trim()),
-      reply_to: e.email,
-      subject: `New ${e.notionType.toLowerCase()} enquiry: ${e.name}`,
+      reply_to: replyTo,
+      subject,
       text: `${body}\n\nOpen in Notion: ${notionUrl}`,
     }),
     cache: "no-store",

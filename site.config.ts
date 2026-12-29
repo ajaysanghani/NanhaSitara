@@ -2,6 +2,7 @@ import "server-only";
 import { defineSiteConfig } from "@sasarjan/web-core/config";
 import { audiences } from "@/lib/audiences";
 import { getInvolvedHref } from "@/lib/enquiry";
+import { TRAILS_PATH } from "@/lib/naturetrails/config";
 import { programmes } from "@/lib/programmes";
 
 /**
@@ -15,7 +16,10 @@ export const site = defineSiteConfig({
     siteLinks: [
       {
         heading: "Programmes",
-        links: programmes.map((p) => ({ label: p.title, href: `/programmes/${p.slug}` })),
+        links: [
+          ...programmes.map((p) => ({ label: p.title, href: `/programmes/${p.slug}` })),
+          { label: "Nature Trails", href: TRAILS_PATH },
+        ],
       },
       {
         heading: "For",
