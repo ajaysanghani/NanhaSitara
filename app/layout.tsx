@@ -8,9 +8,6 @@ import "./globals.css";
 const display = Baloo_2({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display", display: "swap" });
 const body = Mukta({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
 
-const star =
-  "M0,-12 C1.6,-2.6 2.6,-1.6 12,0 C2.6,1.6 1.6,2.6 0,12 C-1.6,2.6 -2.6,1.6 -12,0 C-2.6,-1.6 -1.6,-2.6 0,-12Z";
-
 export const metadata: Metadata = {
   // The canonical host from the shared SaSarjan directory; resolves relative canonicals such as /ecosystem.
   metadataBase: new URL("https://nanhasitara.com"),
@@ -29,10 +26,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="header-inner">
             <Link href="/" className="brand">
-              <svg viewBox="-12 -12 24 24" className="brand-mark" aria-hidden="true">
-                <path d={star} />
-              </svg>
-              Nanha Sitara
+              {/* The name turns white in dark mode, like the rest of the page. */}
+              <picture>
+                <source srcSet="/brand/nanha-sitara-on-dark.svg" media="(prefers-color-scheme: dark)" />
+                <img src="/brand/nanha-sitara.svg" alt="Nanha Sitara" width={171} height={40} className="brand-logo" />
+              </picture>
             </Link>
             <nav className="site-nav" aria-label="Main">
               <Link href="/#roles" className="nav-secondary">
