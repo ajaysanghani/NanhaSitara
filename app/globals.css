@@ -49,7 +49,7 @@
   --swc-radius: var(--r-sm);
   --swc-max-width: 1160px;
   --swc-gutter: 20px;
-  --swc-scroll-margin: 88px; /* the 68px sticky header, plus breathing room */
+  --swc-scroll-margin: 96px; /* the 76px sticky header, plus breathing room */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -174,7 +174,7 @@ ol {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  min-height: 68px;
+  min-height: 76px;
 }
 
 .brand {
@@ -187,7 +187,7 @@ ol {
 .brand-logo {
   display: block;
   width: auto;
-  height: 40px;
+  height: 60px;
 }
 
 .site-nav {
@@ -229,9 +229,22 @@ ol {
   white-space: nowrap;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
+  /* 52px, or as tall as fits beside "Get involved". */
   .brand-logo {
-    height: 32px;
+    height: min(52px, (100vw - 162px) / 4.21);
+  }
+
+  .header-inner {
+    gap: 8px;
+    min-height: 68px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-nav a.nav-cta {
+    margin-left: 0;
+    padding: 0 14px;
   }
 
   .site-nav .nav-secondary {
@@ -239,16 +252,9 @@ ol {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   .site-nav a:not(.nav-cta) {
     display: none;
-  }
-}
-
-/* The two widths where the logo and the menu only just fit. */
-@media (max-width: 350px), (min-width: 421px) and (max-width: 440px) {
-  .brand-logo {
-    height: 28px;
   }
 }
 
@@ -269,7 +275,7 @@ article {
 }
 
 section[id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 96px;
 }
 
 .section-head {
