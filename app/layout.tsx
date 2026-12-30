@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   title: { default: "Nanha Sitara: child development from pre-birth to 18", template: "%s | Nanha Sitara" },
   description:
     "A practical guide to child development for parents, village, school and city locality leaders, donors and government leaders.",
+  // For links shared on WhatsApp, LinkedIn and the like. Each page adds its own title and description;
+  // the picture is opengraph-image.jpg, next to this file.
+  openGraph: { siteName: "Nanha Sitara", type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

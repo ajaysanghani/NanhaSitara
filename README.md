@@ -25,6 +25,7 @@ Open http://localhost:3000.
 - `lib/enquiry.ts` — the Get involved forms: one per role plus Volunteer and Contact us, and the fields each asks for.
 - `app/(site)/get-involved` — the form page and the server action that validates and saves submissions.
 - `lib/notion.ts`, `lib/alert.ts` — writes each submission to Notion and emails an alert through Resend.
+- `app/opengraph-image.jpg` — the picture shown when a page is shared on WhatsApp, LinkedIn and the like (1200 × 630). Nature Trails pages have their own.
 
 ## SaSarjan ecosystem footer and /ecosystem
 
