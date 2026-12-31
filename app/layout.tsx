@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {/* The name turns white in dark mode, like the rest of the page. */}
               <picture>
                 <source srcSet="/brand/nanha-sitara-on-dark.svg" media="(prefers-color-scheme: dark)" />
-                <img src="/brand/nanha-sitara.svg" alt="Nanha Sitara" width={421} height={100} className="brand-logo" />
+                <img src="/brand/nanha-sitara.svg" alt="Nanha Sitara" width={414} height={100} className="brand-logo" />
               </picture>
             </Link>
             <nav className="site-nav" aria-label="Main">

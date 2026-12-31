@@ -232,7 +232,7 @@ ol {
 @media (max-width: 720px) {
   /* 52px, or as tall as fits beside "Get involved". */
   .brand-logo {
-    height: min(52px, (100vw - 162px) / 4.21);
+    height: min(52px, (100vw - 162px) / 4.15);
   }
 
   .header-inner {
