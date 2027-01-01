@@ -50,6 +50,10 @@ export const site = defineSiteConfig({
     policyLinks: [],
     launchYear: 2026,
   },
+  // This site is about children, so the footer's WhatsApp invite says who the community is for.
+  labels: {
+    communityText: "Parents, teachers and all adults welcome.",
+  },
   introduction: {
     ctas: [
       { label: "Explore programmes", href: "/programmes", variant: "primary" },
