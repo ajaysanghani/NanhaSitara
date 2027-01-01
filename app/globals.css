@@ -29,8 +29,9 @@
 }
 
 /*
-  @sasarjan/web-core (shared footer and /ecosystem) tokens, mapped to the brand tokens above.
+  @sasarjan/web-core (/ecosystem and shared footer) tokens, mapped to the brand tokens above.
   They reference the site tokens, so they follow the dark scheme below without extra rules.
+  The footer is white in both schemes and takes only the width and gutter from here.
 */
 :root {
   --swc-text: var(--ink);
@@ -42,8 +43,6 @@
   --swc-border: var(--mist);
   --swc-tint: var(--tint);
   --swc-focus: var(--focus);
-  --swc-footer-focus: var(--focus);
-  --swc-footer-bg: var(--paper);
   --swc-badge-bg: var(--genda-soft);
   --swc-badge-text: var(--genda-ink);
   --swc-radius: var(--r-sm);
@@ -1305,21 +1304,6 @@ a.tile:hover {
   margin-bottom: 16px;
   background: var(--genda-soft);
   color: var(--genda-ink);
-}
-
-/* Footer: a site-owned safety notice, then the shared SaSarjan footer (tokens above). */
-
-.safety-note {
-  border-top: 1px solid var(--mist);
-  background: var(--paper);
-}
-
-.safety-note p {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 24px 20px;
-  color: var(--slate);
-  font-size: 0.97rem;
 }
 
 /* Motion: one moment on load. The hero text rises and the constellation draws itself. */

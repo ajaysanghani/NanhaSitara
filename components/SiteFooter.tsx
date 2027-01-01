@@ -3,19 +3,22 @@ import Link from "next/link";
 import { site } from "@/site.config";
 
 /**
- * The safety notice, then the shared SaSarjan footer with Nanha Sitara's own link groups.
- * `condensed` is for /ecosystem, which already shows the tagline and introduction.
+ * The shared SaSarjan footer with Nanha Sitara's logo, links and safety notice.
+ * `condensed` is for /ecosystem: it leaves out the link to that same page.
  */
 export function SiteFooter({ condensed = false }: { condensed?: boolean }) {
   return (
-    <>
-      <aside className="safety-note" aria-label="Health and safety">
-        <p>
+    <SharedFooter
+      site={site}
+      variant="lean"
+      linkComponent={Link}
+      condensed={condensed}
+      notice={
+        <>
           General guidance only. Consult a doctor or paediatrician for personal concerns. If a child
-          is in danger, call 1098 or 112.
-        </p>
-      </aside>
-      <SharedFooter site={site} linkComponent={Link} condensed={condensed} />
-    </>
+          is in danger, call <a href="tel:1098">1098</a> or <a href="tel:112">112</a>.
+        </>
+      }
+    />
   );
 }

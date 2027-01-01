@@ -5,6 +5,14 @@ import { getInvolvedHref } from "@/lib/enquiry";
 import { TRAILS_PATH } from "@/lib/naturetrails/config";
 import { programmes } from "@/lib/programmes";
 
+const programmeLinks = programmes.map((p) => ({ label: p.title, href: `/programmes/${p.slug}` }));
+const natureTrails = { label: "Nature Trails", href: TRAILS_PATH };
+const volunteer = { label: "Volunteer", href: getInvolvedHref({ type: "volunteer" }) };
+const contact = { label: "Contact us", href: getInvolvedHref({ type: "contact" }) };
+
+/** The programmes shown beside the footer's logo. */
+const mainProgrammes = ["/programmes/mobile-mukt-childhood", "/programmes/conscious-parenting"];
+
 /**
  * Shared SaSarjan ecosystem footer and /ecosystem page settings.
  * Server code only: `@sasarjan/web-core/config` bundles zod.
@@ -13,13 +21,17 @@ import { programmes } from "@/lib/programmes";
 export const site = defineSiteConfig({
   siteId: "nanhasitara",
   footer: {
+    // Beside the logo, six at most. The links below that are not shown there go under "More".
+    mainLinks: [
+      ...programmeLinks.filter((link) => mainProgrammes.includes(link.href)),
+      natureTrails,
+      volunteer,
+      contact,
+    ],
     siteLinks: [
       {
         heading: "Programmes",
-        links: [
-          ...programmes.map((p) => ({ label: p.title, href: `/programmes/${p.slug}` })),
-          { label: "Nature Trails", href: TRAILS_PATH },
-        ],
+        links: [...programmeLinks, natureTrails],
       },
       {
         heading: "For",
@@ -28,9 +40,9 @@ export const site = defineSiteConfig({
       {
         heading: "Get involved",
         links: [
-          { label: "Volunteer", href: getInvolvedHref({ type: "volunteer" }) },
+          volunteer,
           { label: "Partner with us", href: getInvolvedHref({ type: "donors" }) },
-          { label: "Contact us", href: getInvolvedHref({ type: "contact" }) },
+          contact,
         ],
       },
     ],
