@@ -15,6 +15,13 @@ const mainProgrammes = ["/programmes/mobile-mukt-childhood", "/programmes/consci
 
 /**
  * Shared SaSarjan ecosystem footer and /ecosystem page settings.
+ *
+ * Where to change Nanha Sitara's own footer content:
+ * - links, tagline, WhatsApp invite line and launch year: here
+ * - programme names: `lib/programmes.ts`; the "For" names: `lib/audiences.ts`
+ * - child safety line: `components/SiteFooter.tsx`
+ * The design, family logos, Bharat SaSarjan banner and WhatsApp link come from web-core.
+ *
  * Server code only: `@sasarjan/web-core/config` bundles zod.
  * `cocreator` stays unset until a destination is decided, which keeps "Become a CoCreator" hidden.
  */
@@ -49,6 +56,10 @@ export const site = defineSiteConfig({
     // The site has no privacy or terms pages yet. Add them here when they exist.
     policyLinks: [],
     launchYear: 2026,
+  },
+  // The line under this site's logo in the footer. The other six taglines come from web-core.
+  ecosystem: {
+    overrides: { nanhasitara: { tagline: "child-friendly communities" } },
   },
   // This site is about children, so the footer's WhatsApp invite says who the community is for.
   labels: {
