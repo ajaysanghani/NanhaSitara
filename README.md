@@ -29,7 +29,7 @@ Open http://localhost:3000.
 
 ## SaSarjan ecosystem footer and /ecosystem
 
-The footer and the `/ecosystem` page come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), shared by the seven SaSarjan sites. It is pinned to an exact version (currently **0.5.0**); Dependabot (`.github/dependabot.yml`) opens a weekly PR when a new version is published. Review that PR's Vercel preview before merging.
+The footer and the `/ecosystem` page come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), shared by the seven SaSarjan sites. It is pinned to an exact version (currently **0.6.0**); Dependabot (`.github/dependabot.yml`) opens a weekly PR when a new version is published. Review that PR's Vercel preview before merging.
 
 - `site.config.ts` — Nanha Sitara's footer links (`mainLinks` sit beside the logo, the rest go under "More"), `/ecosystem` buttons and other settings for the package.
 - `components/SiteFooter.tsx` — the shared lean footer with the safety notice. On `/ecosystem` (`app/ecosystem/layout.tsx`) it is condensed, which leaves out the link to that same page.
